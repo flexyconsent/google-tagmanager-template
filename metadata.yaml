@@ -15,6 +15,8 @@
 homepage: "https://flexyconsent.com"
 documentation: "https://flexyconsent.com/docs/google-tag-manager/"
 versions:
+  - sha: b1eb6cd86375848f8a87d0d3c6073d0f78664006
+    changeNotes: "A new icon and description, clearer settings help, and a fix for table rows: a row for one region now keeps the denied default everywhere else."
   - sha: 9ec6eff2eea543662cafcb85cc4aa23f2926c82e
     changeNotes: The description names IAB TCF v2.4 and IAB GPP v1.1.
   - sha: 6070360eec25b0b87d09c6a375c1230a5165fe18
