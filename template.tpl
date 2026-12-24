@@ -308,6 +308,10 @@ const splitRegions = (raw) => {
 // 1. Options that do not depend on the visitor, and must precede every tag.
 // ---------------------------------------------------------------------------
 
+// Google's CMP developer ID, issued to FlexyConsent for its CMP Partner Program: Google asks a CMP to
+// set it "as early as possible" in its template, and on every page it runs whatever the platform. It
+// says which CMP set the consent state; it grants or denies nothing.
+gtagSet('developer_id.dY2JlOW', true);
 gtagSet('ads_data_redaction', data.adsDataRedaction === true);
 gtagSet('url_passthrough', data.urlPassthrough === true);
 
@@ -627,6 +631,7 @@ ___WEB_PERMISSIONS___
           "value": {
             "type": 2,
             "listItem": [
+              {"type": 1, "string": "developer_id.dY2JlOW"},
               {"type": 1, "string": "ads_data_redaction"},
               {"type": 1, "string": "url_passthrough"}
             ]
@@ -771,6 +776,23 @@ ___WEB_PERMISSIONS___
 ___TESTS___
 
 scenarios:
+- name: The developer ID is set first, before the consent default
+  code: |-
+    mockObject('templateStorage', freshStorage());
+    mock('copyFromWindow', () => undefined);
+
+    const order = [];
+    mock('gtagSet', (key, value) => { order.push(key + '=' + value); });
+    mock('setDefaultConsentState', () => { order.push('default'); });
+
+    runCode({ loadScript: false, waitForUpdate: '500' });
+
+    assertThat(order).isEqualTo([
+      'developer_id.dY2JlOW=true',
+      'ads_data_redaction=false',
+      'url_passthrough=false',
+      'default'
+    ]);
 - name: An empty defaults table still denies everything
   code: |-
     mockObject('templateStorage', freshStorage());

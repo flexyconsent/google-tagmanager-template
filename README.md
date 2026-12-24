@@ -146,7 +146,7 @@ setting off, only the tag's commands remain. The tag also uses `gtagSet`, `injec
 
 **Trigger.** Consent Initialization - All Pages. Every default the tag sets carries `wait_for_update`. Its updates do not.
 
-**Order.** Options, then defaults, then subscribe, then load the script. If the script fails, the defaults are already set.
+**Order.** FlexyConsent's Google developer ID (`developer_id.dY2JlOW`), then options, then defaults, then subscribe, then load the script. If the script fails, the defaults are already set.
 
 **Where the answer comes from.** The script defines `window.__fcapi` as soon as it parses. The tag subscribes with
 `__fcapi('addEventListener', …)`; see the [publisher API](https://flexyconsent.com/docs/publisher-api/). It sends no update
@@ -161,11 +161,11 @@ cookie categories in the event.
 | `access_consent` | Write the seven consent types; read none | Set the defaults and the updates |
 | `inject_script` | `https://flexyconsent.com/d/*` | Load the FlexyConsent script |
 | `access_globals` | `__fcapi` read and execute, `_fc_gcm` read | Subscribe to the answer, and read it |
-| `write_data_layer` | `ads_data_redaction`, `url_passthrough` | `gtagSet` needs it for the two options |
+| `write_data_layer` | `developer_id.dY2JlOW`, `ads_data_redaction`, `url_passthrough` | `gtagSet` needs it for FlexyConsent's Google developer ID and the two options |
 | `access_template_storage` | The tag uses one key, `fcBound` | Subscribe only once per page |
 | `logging` | Debug only | Explain a problem during Preview |
 
-**Tests.** The template holds 14 scenarios. Open it in the Template Editor, then **Tests > Run Tests**. We have also run the
+**Tests.** The template holds 15 scenarios. Open it in the Template Editor, then **Tests > Run Tests**. We have also run the
 tag in a real browser on unrelated hosts against the demo script, with Tag Manager's APIs emulated. We checked the banner and
 the consent values on both of the script's answer paths, and in five regions.
 
